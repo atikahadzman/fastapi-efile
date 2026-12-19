@@ -53,6 +53,14 @@ pip install pymysql
 pip install passlib[bcrypt]
 ```
 
+```bash
+pip install "python-jose[cryptography]"
+```
+
+```bash
+pip install pydantic-settings
+```
+
 ## Run the dev server
 ```bash
 python3 -m uvicorn app.main:app --reload
