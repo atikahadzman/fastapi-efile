@@ -38,6 +38,7 @@ class TransactionResponse(BaseModel):
     fileDateIn: date | None = None
     fileDateTaken: date | None = None
     fileDateReturn: date | None = None
+    fileTransStatus: str
     subid: int
 
     model_config = ConfigDict(from_attributes=True)
