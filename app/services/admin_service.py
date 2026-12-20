@@ -69,3 +69,17 @@ def delete_admin(db: Session, adminId: int):
     db.commit()
 
     return admin
+
+
+def hashing_password(db: Session, adminId: int):
+    admin = fetch_admin_by_id(db, adminId)
+
+    if admin is None:
+        raise ValueError("This admin does not exist")
+
+    admin.password = hash_password(admin.password)
+
+    db.commit()
+    db.refresh(admin)
+
+    return admin
