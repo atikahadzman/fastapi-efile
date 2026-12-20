@@ -7,6 +7,7 @@ from app.models.sub_category import SubCategory
 from app.models.staff import Staff
 from app.models.transaction import Transaction
 from app.schemas.transaction import TransactionCreate, TransactionUpdate
+from app.schemas.dateformat import DateFormat
 
 def fetch_all_transaction(db: Session):
     transactions = (
@@ -36,9 +37,9 @@ def fetch_all_transaction(db: Session):
             "levelid": t.levelid,
             "fileNo": t.fileNo,
             "fileName": file_name,
-            "fileDateIn": getattr(t, "fileDateIn", None),
-            "fileDateTaken": t.fileDateTaken,
-            "fileDateReturn": t.fileDateReturn,
+            # "fileDateIn": DateFormat(t.fileDateIn),
+            "fileDateTaken": DateFormat(t.fileDateTaken),
+            "fileDateReturn": DateFormat(t.fileDateReturn),
             "fileTransStatus": t.fileTransStatus,
             "subid": t.subid
         }

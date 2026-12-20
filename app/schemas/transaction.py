@@ -1,5 +1,6 @@
 from pydantic import BaseModel, ConfigDict
 from datetime import date
+from typing import Optional
 
 class TransactionCreate(BaseModel):
     transID: int
@@ -35,9 +36,9 @@ class TransactionResponse(BaseModel):
     levelid: int
     fileNo: str
     fileName: str | None = None
-    fileDateIn: date | None = None
-    fileDateTaken: date | None = None
-    fileDateReturn: date | None = None
+    fileDateIn: Optional[str] = None
+    fileDateTaken: Optional[str] = None
+    fileDateReturn: Optional[str] = None
     fileTransStatus: str
     subid: int
 
