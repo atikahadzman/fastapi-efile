@@ -24,22 +24,23 @@ class TransactionUpdate(BaseModel):
     fileDateIn: date | None = None
     fileDateTaken: date | None = None
     fileDateReturn: date | None = None
+    fileTransStatus: str | None = None
     subid: int | None = None
     
 
 class TransactionResponse(BaseModel):
-    transID: int
-    staffId: str
+    transID: int | None = None
+    staffId: str | None = None
     staffName: str | None = None
-    categoryID: str
-    cabinetid: int
-    levelid: int
-    fileNo: str
+    categoryID: str | None = None
+    cabinetid: int | None = None
+    levelid: int | None = None
+    fileNo: str | None = None
     fileName: str | None = None
-    fileDateIn: Optional[str] = None
-    fileDateTaken: Optional[str] = None
-    fileDateReturn: Optional[str] = None
-    fileTransStatus: str
-    subid: int
+    fileDateIn: date | None = None
+    fileDateTaken: date | None = None
+    fileDateReturn: date | None = None
+    fileTransStatus: str | None = None
+    subid: int | None = None
 
     model_config = ConfigDict(from_attributes=True)
