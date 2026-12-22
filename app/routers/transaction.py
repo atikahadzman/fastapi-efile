@@ -53,7 +53,7 @@ def update_transaction(
     db: Session = Depends(get_db)
 ):
     try:
-        transaction = transaction.update_transaction(
+        transaction = transaction_service.update_transaction(
             db, transID, trans_data
         )
 
@@ -79,9 +79,9 @@ def delete_transaction(
     transID: str,
     db: Session = Depends(get_db)
 ):
-    transaction = transaction.delete_transaction(db, transID)
+    result = transaction_service.delete_transaction(db, transID)
 
-    if transaction is None:
+    if result is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Transaction record not found"
