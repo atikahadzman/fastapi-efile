@@ -37,7 +37,6 @@ def fetch_all_transaction(db: Session):
             "levelid": t.levelid,
             "fileNo": t.fileNo,
             "fileName": file_name,
-            # "fileDateIn": DateFormat(t.fileDateIn),
             "fileDateTaken": DateFormat(t.fileDateTaken),
             "fileDateReturn": DateFormat(t.fileDateReturn),
             "fileTransStatus": t.fileTransStatus,
