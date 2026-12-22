@@ -89,26 +89,32 @@ def update_transaction(
     if transaction is None:
         raise ValueError("The transaction does not exist")
 
-    category = db.query(Category).filter(
-        Category.categoryID == data.categoryID
-    ).first()
+    # check if category exist
+    if data.categoryID is not None:
+        category = db.query(Category).filter(
+            Category.categoryID == data.categoryID
+        ).first()
+        
+        if category is None:
+            raise ValueError("The category does not exist")
 
-    if category is None:
-        raise ValueError("The category does not exist")
+    # check if sub category exist
+    if data.subid is not None:
+        sub_category = db.query(SubCategory).filter(
+            SubCategory.subid == data.subid
+        ).first()
 
-    sub_category = db.query(SubCategory).filter(
-        SubCategory.subid == data.subid
-    ).first()
+        if sub_category is None:
+            raise ValueError("The sub category does not exist")
+	
+    # check if cabinet exist
+    if data.cabinetid is not None:
+        cabinet = db.query(Cabinet).filter(
+            cabinet.cabinetid == data.cabinetid
+        ).first()
 
-    if sub_category is None:
-        raise ValueError("The sub category does not exist")
-		
-    cabinet = db.query(Cabinet).filter(
-        cabinet.cabinetid == data.cabinetid
-    ).first()
-
-    if cabinet is None:
-        raise ValueError("The cabinet does not exist")
+        if cabinet is None:
+            raise ValueError("The cabinet does not exist")
 
     update_data = data.model_dump(exclude_unset=True)
 
