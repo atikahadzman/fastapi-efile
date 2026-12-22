@@ -1,6 +1,7 @@
-from pydantic import BaseModel, ConfigDict
-from datetime import date
+from pydantic import BaseModel, ConfigDict, field_validator
+from datetime import date, datetime
 from typing import Optional
+from app.schemas.dateformat import DateFormat
 
 class TransactionCreate(BaseModel):
     transID: int
@@ -37,10 +38,16 @@ class TransactionResponse(BaseModel):
     levelid: int | None = None
     fileNo: str | None = None
     fileName: str | None = None
-    fileDateIn: date | None = None
-    fileDateTaken: date | None = None
-    fileDateReturn: date | None = None
+    fileDateTaken: Optional[str] = None
+    fileDateReturn: Optional[str] = None
     fileTransStatus: str | None = None
     subid: int | None = None
+
+    @field_validator("fileDateTaken", "fileDateReturn", mode="before")
+    @classmethod
+    def format_dates(cls, value):
+        if isinstance(value, (date, datetime)):
+            return DateFormat(value)
+        return value
 
     model_config = ConfigDict(from_attributes=True)
