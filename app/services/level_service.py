@@ -26,7 +26,7 @@ def create_level(
     level = level(
         levelNo = data["levelNo"],
         levelDesc = data["levelDesc"],
-        categoryID = data["categoryID"],
+        categoryId = data["categoryId"],
         cabinetid = data["cabinetid"],
         subid = data["subid"],
     )
@@ -48,7 +48,7 @@ def update_level(
         raise ValueError("The level does not exist")
 
     category = db.query(Category).filter(
-        Category.categoryID == data.categoryID
+        Category.categoryId == data.categoryId
     ).first()
 
     if category is None:

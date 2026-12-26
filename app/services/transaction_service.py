@@ -22,7 +22,7 @@ def fetch_all_transaction(db: Session):
         )
         .outerjoin(
             File,
-            Transaction.fileNo == File.fileNo
+            Transaction.fileId == File.fileId
         )
         .all()
     )
@@ -32,10 +32,10 @@ def fetch_all_transaction(db: Session):
             "transID": t.transID,
             "staffId": t.staffId,
             "staffName": staff_name,
-            "categoryID": t.categoryID,
+            "categoryId": t.categoryId,
             "cabinetid": t.cabinetid,
             "levelid": t.levelid,
-            "fileNo": t.fileNo,
+            "fileId": t.fileId,
             "fileName": file_name,
             "fileDateTaken": DateFormat(t.fileDateTaken),
             "fileDateReturn": DateFormat(t.fileDateReturn),
@@ -61,11 +61,11 @@ def create_transaction(
     data = transaction_data.model_dump()
 
     transaction = transaction(
-        staffIC = data["staffIC"],
-        categoryID = data["categoryID"],
+        staffId = data["staffId"],
+        categoryId = data["categoryId"],
         cabinetid = data["cabinetid"],
         levelid = data["levelid"],
-        fileNo = data["fileNo"],
+        fileId = data["fileId"],
         fileDateTaken = data["fileDateTaken"],
         fileDateReturn = data["fileDateReturn"],
         fileTransStatus = data["fileTransStatus"],
@@ -89,9 +89,9 @@ def update_transaction(
         raise ValueError("The transaction does not exist")
 
     # check if category exist
-    if data.categoryID is not None:
+    if data.categoryId is not None:
         category = db.query(Category).filter(
-            Category.categoryID == data.categoryID
+            Category.categoryId == data.categoryId
         ).first()
         
         if category is None:

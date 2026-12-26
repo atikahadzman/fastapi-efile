@@ -7,10 +7,10 @@ def fetch_all_category(db: Session):
     return db.query(Category).all()
 
 
-def fetch_category_by_id(db: Session, categoryID: int):
+def fetch_category_by_id(db: Session, categoryId: int):
     return (
         db.query(Category)
-        .filter(Category.categoryID == categoryID)
+        .filter(Category.categoryId == categoryId)
         .first()
     )
 
@@ -19,7 +19,7 @@ def create_category(db: Session, category_data: CategoryCreate):
     data = category_data.model_dump()
 
     category = category(
-        categoryID=data["categoryID"],
+        categoryCode=data["categoryCode"],
         categoryName=data["categoryName"],
     )
 
@@ -31,10 +31,10 @@ def create_category(db: Session, category_data: CategoryCreate):
 
 def update_category(
     db: Session,
-    categoryID: int,
+    categoryId: int,
     category_data: CategoryUpdate
 ):
-    category = fetch_category_by_id(db, categoryID)
+    category = fetch_category_by_id(db, categoryId)
 
     if category is None:
         raise ValueError("The category does not exist")
@@ -50,8 +50,8 @@ def update_category(
     return category
 
 
-def delete_category(db: Session, categoryID: int):
-    category = fetch_category_by_id(db, categoryID)
+def delete_category(db: Session, categoryId: int):
+    category = fetch_category_by_id(db, categoryId)
 
     if category is None:
         raise ValueError("The category does not exist")

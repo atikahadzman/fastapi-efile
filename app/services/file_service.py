@@ -28,7 +28,7 @@ def fetch_all_file(
             )
             .outerjoin(
                 Category,
-                File.categoryID == Category.categoryID
+                File.categoryId == Category.categoryId
             )
             .outerjoin(
                 SubCategory,
@@ -50,10 +50,11 @@ def fetch_all_file(
 
         result = [
             {
+                "fileId": f.fileId,
                 "fileNo": f.fileNo,
                 "fileName": f.fileName,
                 "fileDateIn": f.fileDateIn,
-                "categoryID": f.categoryID,
+                "categoryId": f.categoryId,
                 "categoryName": categoryName,
                 "cabinetid": f.cabinetid,
                 "cabinetNo": cabinetNo,
@@ -83,10 +84,10 @@ def fetch_all_file(
         }
 
 
-def fetch_file_by_id(db: Session, fileNo: str):
+def fetch_file_by_id(db: Session, fileId: int):
     return (
         db.query(File)
-        .filter(File.fileNo == fileNo)
+        .filter(File.fileId == fileId)
         .first()
     )
 
@@ -101,7 +102,7 @@ def create_file(
         fileNo = data["fileNo"],
         fileName = data["fileName"],
         fileDateIn = data["fileDateIn"],
-        categoryID = data["categoryID"],
+        categoryId = data["categoryId"],
         cabinetid = data["cabinetid"],
         levelid = data["levelid"],
         subid = data["subid"],
@@ -117,34 +118,17 @@ def create_file(
 
 def update_file(
     db: Session,
-    fileNo: int,
+    fileId: int,
     data: FileUpdate
 ):
-    file = fetch_file_by_id(db, fileNo)
-
-    if file is None:
-        raise ValueError("The file does not exist")
+    file = fetch_file_by_id(db, fileId)
 
     category = db.query(Category).filter(
-        Category.categoryID == data.categoryID
+        Category.categoryId == data.categoryId
     ).first()
 
     if category is None:
         raise ValueError("The category does not exist")
-
-    sub_category = db.query(SubCategory).filter(
-        SubCategory.subid == data.subid
-    ).first()
-
-    if sub_category is None:
-        raise ValueError("The sub category does not exist")
-		
-    cabinet = db.query(Cabinet).filter(
-        cabinet.cabinetid == data.cabinetid
-    ).first()
-
-    if cabinet is None:
-        raise ValueError("The cabinet does not exist")
 
     update_data = data.model_dump(exclude_unset=True)
 
@@ -157,13 +141,38 @@ def update_file(
     return file
 
 
-def delete_file(db: Session, fileNo: str):
-    file = fetch_file_by_id(db, fileNo)
+def delete_file(db: Session, fileId: int):
+    file = fetch_file_by_id(db, fileId)
 
     if file is None:
         raise ValueError("The file does not exist")
 
     db.delete(file)
     db.commit()
+
+    return file
+
+def update_category_info(
+    db: Session,
+):
+    file = fetch_all_file()
+
+    if file is None:
+        raise ValueError("The file does not exist")
+
+    category = db.query(Category).filter(
+        Category.categoryId == data.categoryId
+    ).first()
+
+    if category is None:
+        raise ValueError("The category does not exist")
+
+    update_data = data.model_dump(exclude_unset=True)
+
+    for field, value in update_data.items():
+        setattr(file, field, value)
+
+    db.commit()
+    db.refresh(file)
 
     return file

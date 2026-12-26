@@ -23,7 +23,7 @@ def create_sub_category(
 
     sub_category = sub_category(
         subName=data["subName"],
-        categoryID=data["categoryID"],
+        categoryId=data["categoryId"],
     )
 
     db.add(sub_category)
@@ -43,7 +43,7 @@ def update_sub_category(
         raise ValueError("The sub category does not exist")
 
     category = db.query(Category).filter(
-        Category.categoryID == sub_data.categoryID
+        Category.categoryId == sub_data.categoryId
     ).first()
 
     if category is None:
