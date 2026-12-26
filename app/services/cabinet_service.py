@@ -25,7 +25,7 @@ def create_cabinet(
     cabinet = cabinet(
         cabinetNo = data["cabinetNo"],
         cabinetDesc = data["cabinetDesc"],
-        categoryID = data["categoryID"],
+        categoryId = data["categoryId"],
         subid = data["subid"],
     )
 
@@ -46,7 +46,7 @@ def update_cabinet(
         raise ValueError("The cabinet does not exist")
 
     category = db.query(Category).filter(
-        Category.categoryID == data.categoryID
+        Category.categoryId == data.categoryId
     ).first()
 
     if category is None:
