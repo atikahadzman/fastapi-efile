@@ -26,14 +26,14 @@ def get_all_file(
     return file_service.fetch_all_file(db, page=page, page_size=page_size)
 
 
-# get file by fileNo
-@router.get("/{fileNo:path}")
+# get file by fileId
+@router.get("/{fileId:path}")
 def get_file_by_id(
-    fileNo: str,
+    fileId: int,
     db: Session = Depends(get_db)
 ):
-    # print("Received fileNo:", repr(fileNo))
-    file_record = file_service.fetch_file_by_id(db, fileNo)
+    # print("Received fileId:", repr(fileId))
+    file_record = file_service.fetch_file_by_id(db, fileId)
 
     if file_record is None:
         raise HTTPException(
@@ -51,15 +51,15 @@ def create_file(file: FileCreate, db: Session = Depends(get_db)):
 
 
 # update file
-@router.put("/{fileNo}", response_model=FileResponse)
+@router.put("/{fileId}", response_model=FileResponse)
 def update_file(
-    fileNo: str,
+    fileId: int,
     file_data: FileUpdate,
     db: Session = Depends(get_db)
 ):
     try:
         file = file.update_file(
-            db, fileNo, file_data
+            db, fileId, file_data
         )
 
         if file is None:
@@ -79,12 +79,12 @@ def update_file(
 
 
 # delete file 
-@router.delete("/{fileNo}")
+@router.delete("/{fileId}")
 def delete_file(
-    fileNo: str,
+    fileId: int,
     db: Session = Depends(get_db)
 ):
-    file = file.delete_file(db, fileNo)
+    file = file.delete_file(db, fileId)
 
     if file is None:
         raise HTTPException(
@@ -94,5 +94,5 @@ def delete_file(
 
     return {
         "message": "File deleted successfully",
-        "file number": fileNo
+        "file number": fileId
     }
