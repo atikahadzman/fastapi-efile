@@ -22,18 +22,18 @@ def get_all_category(db: Session = Depends(get_db)):
     return category_service.fetch_all_category(db)
 
 
-# get category by categoryID
-@router.get("/{categoryID}", response_model=CategoryResponse)
+# get category by categoryId
+@router.get("/{categoryId}", response_model=CategoryResponse)
 def get_category_by_id(
-    categoryID: str,
+    categoryId: str,
     db: Session = Depends(get_db)
 ):
-    category_record = category_service.fetch_category_by_id(db, categoryID)
+    category_record = category_service.fetch_category_by_id(db, categoryId)
 
     if category_record is None:
         raise HTTPException(
             status_code=404,
-            detail="category record not found"
+            detail="Category record not found"
         )
 
     return category_record
@@ -46,21 +46,21 @@ def create_category(category: CategoryCreate, db: Session = Depends(get_db)):
 
 
 # update category
-@router.put("/{categoryID}", response_model=CategoryResponse)
+@router.put("/{categoryId}", response_model=CategoryResponse)
 def update_category(
-    categoryID: int,
+    categoryId: int,
     category_data: CategoryUpdate,
     db: Session = Depends(get_db)
 ):
     try:
         category = category_service.update_category(
-            db, categoryID, category_data
+            db, categoryId, category_data
         )
 
         if category is None:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="category record not found"
+                detail="Category record not found"
             )
 
         return category
@@ -69,25 +69,25 @@ def update_category(
         db.rollback()
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail="category update failed due to a duplicate or invalid database value"
+            detail="Category update failed due to a duplicate or invalid database value"
         )
 
 
 # delete category 
-@router.delete("/{categoryID}")
+@router.delete("/{categoryId}")
 def delete_category(
-    categoryID: int,
+    categoryId: int,
     db: Session = Depends(get_db)
 ):
-    category = category_service.delete_category(db, categoryID)
+    category = category_service.delete_category(db, categoryId)
 
     if category is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="category record not found"
+            detail="Category record not found"
         )
 
     return {
-        "message": "category deleted successfully",
-        "categoryID": categoryID
+        "message": "Category deleted successfully",
+        "categoryId": categoryId
     }
