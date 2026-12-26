@@ -122,21 +122,22 @@ pip install sqlalchemy
 
 <pre>category </pre>
 <hr/>
-<p>categoryID (string 30)</p>
+<p>categoryId (int)</p>
+<p>categoryCode (string 30)</p>
 <p>categoryName (string 50)</p>
 
 <pre>sub_category </pre>
 <hr/>
 <p>subid (int)</p>
 <p>subName (string 100)</p>
-<p>categoryID (string 30)</p>
+<p>categoryId (int)</p>
 
 <pre>cabinet </pre>
 <hr/>
 <p>cabinetid (int)</p>
 <p>cabinetNo (string 30)</p>
 <p>cabinetDesc (string 50)</p>
-<p>categoryID (string 30)</p>
+<p>categoryNo (string 30)</p>
 <p>subid (int)</p>
 
 <pre>level </pre>
@@ -144,16 +145,17 @@ pip install sqlalchemy
 <p>levelid (int)</p>
 <p>levelNo (int)</p>
 <p>levelDesc (string 50)</p>
-<p>categoryID (string 30)</p>
+<p>categoryId (int)</p>
 <p>cabinetid (int)</p>
 <p>subid (int)</p>
 
 <pre>file </pre>
 <hr/>
+<p>fileId (int)</p>
 <p>fileNo (string 30)</p>
 <p>fileName (string 100)</p>
 <p>fileDateIn (date)</p>
-<p>categoryID (string 30)</p>
+<p>categoryId (int)</p>
 <p>cabinetid (int)</p>
 <p>levelid (int)</p>
 <p>subid (int)</p>
@@ -163,11 +165,11 @@ pip install sqlalchemy
 <pre>transaction </pre>
 <hr/>
 <p>transID (int)</p>
-<p>staffIC (string 12) </p>
-<p>categoryID (string 30) </p>
+<p>staffId (int) </p>
+<p>categoryId (string 30) </p>
 <p>cabinetid (int) </p>
 <p>levelid (int) </p>
-<p>fileNo (string 30) </p>
+<p>fileId (int) </p>
 <p>fileDateTaken (date) </p>
 <p>fileDateReturn (date) </p>
 <p>fileTransStatus (string 30)	</p>
