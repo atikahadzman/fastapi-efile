@@ -33,7 +33,7 @@ def get_sub_category_by_id(
     if sub_category_record is None:
         raise HTTPException(
             status_code=404,
-            detail="sub category record not found"
+            detail="Sub category record not found"
         )
 
     return sub_category_record
@@ -60,7 +60,7 @@ def update_category(
         if sub_category is None:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="category record not found"
+                detail="Sub category record not found"
             )
 
         return sub_category
