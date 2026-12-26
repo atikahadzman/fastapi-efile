@@ -137,7 +137,7 @@ pip install sqlalchemy
 <p>cabinetid (int)</p>
 <p>cabinetNo (string 30)</p>
 <p>cabinetDesc (string 50)</p>
-<p>categoryNo (string 30)</p>
+<p>categoryCode (string 30)</p>
 <p>subid (int)</p>
 
 <pre>level </pre>
