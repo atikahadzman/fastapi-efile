@@ -48,7 +48,7 @@ def create_transaction(transaction: TransactionCreate, db: Session = Depends(get
 # update transaction
 @router.put("/{transID}", response_model=TransactionResponse)
 def update_transaction(
-    transID: str,
+    transID: int,
     trans_data: TransactionUpdate,
     db: Session = Depends(get_db)
 ):
@@ -76,7 +76,7 @@ def update_transaction(
 # delete transaction 
 @router.delete("/{transID}")
 def delete_transaction(
-    transID: str,
+    transID: int,
     db: Session = Depends(get_db)
 ):
     result = transaction_service.delete_transaction(db, transID)
