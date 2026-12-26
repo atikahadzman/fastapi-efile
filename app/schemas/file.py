@@ -32,8 +32,8 @@ class FileResponse(BaseModel):
     fileNo: str
     fileName: str
     fileDateIn: date
-    categoryId: Union[str, None] = None
-    categoryName: Union[str, None] = None
+    categoryId: Union[int, None] = None
+    categoryCode: Union[str, None] = None
     cabinetid: Union[int, None] = None
     cabinetNo: Union[str, None] = None
     levelid: Union[int, None] = None

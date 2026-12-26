@@ -5,7 +5,7 @@ from app.schemas.dateformat import DateFormat
 
 class TransactionCreate(BaseModel):
     transID: int
-    staffId: str
+    staffId: int
     categoryId: int
     cabinetid: int
     levelid: int
@@ -17,7 +17,7 @@ class TransactionCreate(BaseModel):
 
 
 class TransactionUpdate(BaseModel):
-    staffId: str | None = None
+    staffId: int | None = None
     categoryId: int | None = None
     cabinetid: int | None = None
     levelid: int | None = None
@@ -31,7 +31,7 @@ class TransactionUpdate(BaseModel):
 
 class TransactionResponse(BaseModel):
     transID: int | None = None
-    staffId: str | None = None
+    staffId: int | None = None
     staffName: str | None = None
     categoryId: int | None = None
     cabinetid: int | None = None

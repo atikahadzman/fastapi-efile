@@ -20,7 +20,7 @@ def fetch_all_file(
         files = (
             db.query(
                 File,
-                Category.categoryName.label("categoryName"),
+                Category.categoryCode.label("categoryCode"),
                 SubCategory.subName.label("subName"),
                 Cabinet.cabinetNo.label("cabinetNo"),
                 Level.levelNo.label("levelNo"),
@@ -55,7 +55,7 @@ def fetch_all_file(
                 "fileName": f.fileName,
                 "fileDateIn": f.fileDateIn,
                 "categoryId": f.categoryId,
-                "categoryName": categoryName,
+                "categoryCode": categoryCode,
                 "cabinetid": f.cabinetid,
                 "cabinetNo": cabinetNo,
                 "levelid": f.levelid,
@@ -66,7 +66,7 @@ def fetch_all_file(
                 "fileStatus": f.fileStatus,
                 "fileStat": f.fileStat
             }
-            for f, categoryName, cabinetNo, levelNo, levelDesc, subName in files
+            for f, categoryCode, cabinetNo, levelNo, levelDesc, subName in files
         ]
 
         total_pages = math.ceil(total_records / page_size)
