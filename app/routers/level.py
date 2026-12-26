@@ -25,7 +25,7 @@ def get_all_level(db: Session = Depends(get_db)):
 # get level by levelid
 @router.get("/{levelid}", response_model=LevelResponse)
 def get_level_by_id(
-    levelid: str,
+    levelid: int,
     db: Session = Depends(get_db)
 ):
     level_record = level_service.fetch_level_by_id(db, levelid)
