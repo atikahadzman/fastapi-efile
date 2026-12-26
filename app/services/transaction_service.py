@@ -14,6 +14,7 @@ def fetch_all_transaction(db: Session):
         db.query(
             Transaction,
             Staff.staffName.label("staffName"),
+            File.fileNo.label("fileNo"),
             File.fileName.label("fileName")
         )
         .outerjoin(
@@ -36,13 +37,14 @@ def fetch_all_transaction(db: Session):
             "cabinetid": t.cabinetid,
             "levelid": t.levelid,
             "fileId": t.fileId,
+            "fileNo": file_no,
             "fileName": file_name,
             "fileDateTaken": DateFormat(t.fileDateTaken),
             "fileDateReturn": DateFormat(t.fileDateReturn),
             "fileTransStatus": t.fileTransStatus,
             "subid": t.subid
         }
-        for t, staff_name, file_name in transactions
+        for t, staff_name, file_no, file_name in transactions
     ]
 
 

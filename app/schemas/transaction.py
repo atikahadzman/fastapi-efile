@@ -37,6 +37,7 @@ class TransactionResponse(BaseModel):
     cabinetid: int | None = None
     levelid: int | None = None
     fileId: int | None = None
+    fileNo: str | None = None
     fileName: str | None = None
     fileDateTaken: Optional[str] = None
     fileDateReturn: Optional[str] = None
