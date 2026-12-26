@@ -6,10 +6,10 @@ from app.schemas.dateformat import DateFormat
 class TransactionCreate(BaseModel):
     transID: int
     staffId: str
-    categoryID: str
+    categoryId: int
     cabinetid: int
     levelid: int
-    fileNo: str
+    fileId: int
     fileDateTaken: date
     fileDateReturn: date
     fileTransStatus: date
@@ -18,10 +18,10 @@ class TransactionCreate(BaseModel):
 
 class TransactionUpdate(BaseModel):
     staffId: str | None = None
-    categoryID: str | None = None
+    categoryId: int | None = None
     cabinetid: int | None = None
     levelid: int | None = None
-    fileNo: str | None = None
+    fileId: int | None = None
     fileDateIn: date | None = None
     fileDateTaken: date | None = None
     fileDateReturn: date | None = None
@@ -33,10 +33,10 @@ class TransactionResponse(BaseModel):
     transID: int | None = None
     staffId: str | None = None
     staffName: str | None = None
-    categoryID: str | None = None
+    categoryId: int | None = None
     cabinetid: int | None = None
     levelid: int | None = None
-    fileNo: str | None = None
+    fileId: int | None = None
     fileName: str | None = None
     fileDateTaken: Optional[str] = None
     fileDateReturn: Optional[str] = None

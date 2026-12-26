@@ -6,7 +6,7 @@ class FileCreate(BaseModel):
     fileNo: str
     fileName: str
     fileDateIn: date
-    categoryID: str
+    categoryId: int
     cabinetid: int
     levelid: int
     subid: int
@@ -15,9 +15,11 @@ class FileCreate(BaseModel):
 
 
 class FileUpdate(BaseModel):
+    fileId: int | None = None
+    fileNo: str | None = None
     fileName: str | None = None
     fileDateIn: date | None = None
-    categoryID: str | None = None
+    categoryId: int | None = None
     cabinetid: int | None = None
     levelid: int | None = None
     subid: int | None = None
@@ -26,10 +28,11 @@ class FileUpdate(BaseModel):
     
 
 class FileResponse(BaseModel):
+    fileId: int
     fileNo: str
     fileName: str
     fileDateIn: date
-    categoryID: Union[str, None] = None
+    categoryId: Union[str, None] = None
     categoryName: Union[str, None] = None
     cabinetid: Union[int, None] = None
     cabinetNo: Union[str, None] = None

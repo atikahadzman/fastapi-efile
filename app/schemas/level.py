@@ -5,7 +5,7 @@ class LevelCreate(BaseModel):
     levelid: int
     levelNo: int
     levelDesc: str
-    categoryID: str
+    categoryId: int
     cabinetid: int
     subid: int
 
@@ -13,7 +13,7 @@ class LevelCreate(BaseModel):
 class LevelUpdate(BaseModel):
     levelNo: int | None = None
     levelDesc: str | None = None
-    categoryID: str | None = None
+    categoryId: int | None = None
     cabinetid: int | None = None
     subid: int | None = None
     
@@ -22,7 +22,7 @@ class LevelResponse(BaseModel):
     levelid: int
     levelNo: Union[int, str]
     levelDesc: Union[str, int]
-    categoryID: str
+    categoryId: int
     cabinetid: int
     subid: int
 

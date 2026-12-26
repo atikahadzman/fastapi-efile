@@ -7,4 +7,4 @@ class SubCategory(Base):
 
     subid = Column(Integer, primary_key=True, index=True)
     subName = Column(String(100), unique=True, nullable=False)
-    categoryID = Column(String(30), unique=False, nullable=False)
+    categoryId = Column(Integer, unique=False, nullable=False)

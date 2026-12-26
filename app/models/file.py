@@ -7,14 +7,15 @@ from datetime import date
 class File(Base):
     __tablename__ = "file"
 
-    fileNo = Column(String(30), primary_key=True, nullable=False)
+    fileId = Column(Integer, primary_key=True, nullable=False)
+    fileNo = Column(String(30), unique=True, nullable=False)
     fileName = Column(String(100), unique=False, nullable=False)
     fileDateIn = Column(
         Date,
         default=date.today,
         nullable=False
     )
-    categoryID = Column(String(30), unique=False, nullable=False)
+    categoryId = Column(Integer, unique=False, nullable=False)
     cabinetid = Column(Integer, unique=False, index=True)
     levelid = Column(Integer, unique=False, index=True)
     subid = Column(Integer, unique=False, index=True)

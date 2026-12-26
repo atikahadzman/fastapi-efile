@@ -8,5 +8,5 @@ class Cabinet(Base):
     cabinetid = Column(Integer, primary_key=True, index=True)
     cabinetNo = Column(String(30), unique=True, nullable=False)
     cabinetDesc = Column(String(50), unique=False, nullable=False)
-    categoryID = Column(String(30), unique=False, nullable=False)
+    categoryId = Column(Integer, unique=False, nullable=False)
     subid = Column(Integer, unique=False, index=True)
