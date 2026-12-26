@@ -25,7 +25,7 @@ def get_all_cabinet(db: Session = Depends(get_db)):
 # get cabinet by cabinetid
 @router.get("/{cabinetid}", response_model=CabinetResponse)
 def get_cabinet_by_id(
-    cabinetid: str,
+    cabinetid: int,
     db: Session = Depends(get_db)
 ):
     cabinet_record = cabinet_service.fetch_cabinet_by_id(db, cabinetid)
