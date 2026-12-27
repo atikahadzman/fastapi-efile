@@ -1,7 +1,6 @@
 from pydantic import BaseModel, ConfigDict
 
 class CabinetCreate(BaseModel):
-    cabinetid: int
     cabinetNo: str
     cabinetDesc: str
     categoryId: int

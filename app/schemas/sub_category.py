@@ -1,7 +1,6 @@
 from pydantic import BaseModel, ConfigDict
 
 class SubCategoryCreate(BaseModel):
-    subid: int
     subName: str
     categoryId: int
 

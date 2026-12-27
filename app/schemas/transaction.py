@@ -4,7 +4,6 @@ from typing import Optional
 from app.schemas.dateformat import DateFormat
 
 class TransactionCreate(BaseModel):
-    transID: int
     staffId: int
     categoryId: int
     cabinetid: int

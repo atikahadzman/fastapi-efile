@@ -2,7 +2,7 @@ from typing import Union
 from pydantic import BaseModel, ConfigDict
 
 class LevelCreate(BaseModel):
-    levelid: int
+    # levelid: int
     levelNo: int
     levelDesc: str
     categoryId: int
