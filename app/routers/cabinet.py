@@ -40,9 +40,12 @@ def get_cabinet_by_id(
 
 
 # save cabinet records
-@router.post("/", response_model=CabinetCreate)
-def create_cabinet(cabinet: CabinetCreate, db: Session = Depends(get_db)):
-    return create_cabinet(db, cabinet)
+@router.post("/", response_model=CabinetResponse)
+def create_cabinet(
+    cabinet: CabinetCreate, 
+    db: Session = Depends(get_db)
+):
+    return cabinet_service.create_cabinet(db, cabinet)
 
 
 # update cabinet
@@ -53,7 +56,7 @@ def update_cabinet(
     db: Session = Depends(get_db)
 ):
     try:
-        cabinet = cabinet.update_cabinet(
+        cabinet = cabinet_service.update_cabinet(
             db, cabinetid, cabinet_data
         )
 
@@ -79,7 +82,7 @@ def delete_cabinet(
     cabinetid: int,
     db: Session = Depends(get_db)
 ):
-    cabinet = cabinet.delete_cabinet(db, cabinetid)
+    cabinet = cabinet_service.delete_cabinet(db, cabinetid)
 
     if cabinet is None:
         raise HTTPException(

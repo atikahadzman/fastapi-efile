@@ -22,17 +22,17 @@ def create_cabinet(
     ):
     data = cabinet_data.model_dump()
 
-    cabinet = cabinet(
+    new_cabinet = Cabinet(
         cabinetNo = data["cabinetNo"],
         cabinetDesc = data["cabinetDesc"],
         categoryId = data["categoryId"],
         subid = data["subid"],
     )
 
-    db.add(cabinet)
+    db.add(new_cabinet)
     db.commit()
-    db.refresh(cabinet)
-    return cabinet
+    db.refresh(new_cabinet)
+    return new_cabinet
 
 
 def update_cabinet(
