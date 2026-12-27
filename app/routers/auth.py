@@ -35,6 +35,7 @@ def login(
 
     return {
         "access_token": user["access_token"],
+        "expires_in": user["expires_in"],
         "token_type": "bearer",
         "id": user["id"],
         "username": user["username"],

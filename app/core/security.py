@@ -29,14 +29,17 @@ def verify_password(
         return False
 
 def create_access_token(data: dict):
-
     to_encode = data.copy()
+    now = datetime.now(timezone.utc)
 
-    expire = datetime.now(timezone.utc) + timedelta(
+    expire = now + timedelta(
         minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
     )
 
-    to_encode.update({"exp": expire})
+    to_encode.update({
+        "iat": now,
+        "exp": expire
+    })
 
     return jwt.encode(
         to_encode,

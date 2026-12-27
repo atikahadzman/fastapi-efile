@@ -1,4 +1,5 @@
 import logging
+from app.core.config import settings
 from sqlalchemy.orm import Session
 from app.models.admin import Admin
 from app.models.staff import Staff
@@ -34,6 +35,7 @@ def authenticate_user(
             
             return {
                 "access_token": token,
+                "expires_in": settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
                 "id": admin.adminId,
                 "username": username,
                 "name": admin.adminName,
@@ -61,6 +63,7 @@ def authenticate_user(
 
             return {
                 "access_token": token,
+                "expires_in": settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
                 "id": staff.staffId,
                 "username": username,
                 "name": staff.staffName,
