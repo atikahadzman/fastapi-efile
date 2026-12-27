@@ -1,7 +1,6 @@
 from pydantic import BaseModel, ConfigDict
 
 class CategoryCreate(BaseModel):
-    categoryId: int
     categoryCode: str
     categoryName: str
 
