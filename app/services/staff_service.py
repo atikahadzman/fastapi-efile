@@ -1,3 +1,5 @@
+from fastapi import HTTPException, status
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.models.staff import Staff
 from app.schemas.staff import StaffCreate, StaffUpdate
@@ -42,7 +44,10 @@ def update_staff(
     staff = fetch_staff_by_id(db, staffId)
 
     if staff is None:
-        raise ValueError("The staff does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"This staff does not exist"
+        )
 
     update_data = staff_data.model_dump(exclude_unset=True)
 
@@ -64,7 +69,10 @@ def delete_staff(db: Session, staffId: int):
     staff = fetch_staff_by_id(db, staffId)
 
     if staff is None:
-        raise ValueError("The staff does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"This staff does not exist"
+        )
 
     db.delete(staff)
     db.commit()

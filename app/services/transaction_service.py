@@ -69,7 +69,7 @@ def create_transaction(
     if fileExist is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"File does not exist"
+            detail=f"The file does not exist"
         )
 
         
@@ -101,7 +101,7 @@ def update_transaction(
     if transaction is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"The transaction does not exist"
+            detail=f"This transaction does not exist"
         )
 
     # check if category exist
@@ -156,7 +156,7 @@ def delete_transaction(db: Session, transID: int):
     if transaction is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"The transaction does not exist"
+            detail=f"This transaction does not exist"
         )
 
     db.delete(transaction)

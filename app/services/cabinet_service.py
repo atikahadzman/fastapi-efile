@@ -1,3 +1,5 @@
+from fastapi import HTTPException, status
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.models.category import Category
 from app.models.cabinet import Cabinet
@@ -43,21 +45,30 @@ def update_cabinet(
     cabinet = fetch_cabinet_by_id(db, cabinetid)
 
     if cabinet is None:
-        raise ValueError("The cabinet does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"This cabinet does not exist"
+        )
 
     category = db.query(Category).filter(
         Category.categoryId == data.categoryId
     ).first()
 
     if category is None:
-        raise ValueError("The category does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"The category does not exist"
+        )
 
     sub_category = db.query(SubCategory).filter(
         SubCategory.subid == data.subid
     ).first()
 
     if sub_category is None:
-        raise ValueError("The sub category does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"The sub category does not exist"
+        )
 
     update_data = data.model_dump(exclude_unset=True)
 
@@ -75,7 +86,10 @@ def delete_cabinet(db: Session, cabinetid: int):
     cabinet = fetch_cabinet_by_id(db, cabinetid)
 
     if cabinet is None:
-        raise ValueError("The cabinet does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"This cabinet does not exist"
+        )
 
     db.delete(cabinet)
     db.commit()

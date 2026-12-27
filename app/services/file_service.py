@@ -1,4 +1,6 @@
 import math
+from fastapi import HTTPException, status
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.models.cabinet import Cabinet
 from app.models.category import Category
@@ -179,7 +181,10 @@ def update_file(
         ).first()
 
     if category is None:
-        raise ValueError("The category does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"The category does not exist"
+        )
 
 
     for field, value in update_data.items():
@@ -195,7 +200,10 @@ def delete_file(db: Session, fileId: int):
     file = fetch_file_by_id(db, fileId)
 
     if file is None:
-        raise ValueError("The file does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"This file does not exist"
+        )
 
     db.delete(file)
     db.commit()
@@ -208,14 +216,20 @@ def update_category_info(
     file = fetch_all_file()
 
     if file is None:
-        raise ValueError("The file does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"This file does not exist"
+        )
 
     category = db.query(Category).filter(
         Category.categoryId == data.categoryId
     ).first()
 
     if category is None:
-        raise ValueError("The category does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"The category does not exist"
+        )
 
     update_data = data.model_dump(exclude_unset=True)
 

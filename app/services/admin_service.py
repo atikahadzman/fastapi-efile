@@ -1,3 +1,5 @@
+from fastapi import HTTPException, status
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.models.admin import Admin
 from app.schemas.admin import AdminCreate, AdminUpdate
@@ -41,7 +43,10 @@ def update_admin(
     admin = fetch_admin_by_id(db, adminId)
 
     if admin is None:
-        raise ValueError("This admin does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"This admin does not exist"
+        )
 
     update_data = admin_data.model_dump(exclude_unset=True)
 
@@ -63,7 +68,10 @@ def delete_admin(db: Session, adminId: int):
     admin = fetch_admin_by_id(db, adminId)
 
     if admin is None:
-        raise ValueError("This admin does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"This admin does not exist"
+        )
 
     db.delete(admin)
     db.commit()
@@ -75,7 +83,10 @@ def hashing_password(db: Session, adminId: int):
     admin = fetch_admin_by_id(db, adminId)
 
     if admin is None:
-        raise ValueError("This admin does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"This admin does not exist"
+        )
 
     admin.password = hash_password(admin.password)
 

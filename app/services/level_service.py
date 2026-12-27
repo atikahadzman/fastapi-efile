@@ -1,3 +1,5 @@
+from fastapi import HTTPException, status
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.models.category import Category
 from app.models.cabinet import Cabinet
@@ -45,28 +47,40 @@ def update_level(
     level = fetch_level_by_id(db, levelid)
 
     if level is None:
-        raise ValueError("The level does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"This level does not exist"
+        )
 
     category = db.query(Category).filter(
         Category.categoryId == data.categoryId
     ).first()
 
     if category is None:
-        raise ValueError("The category does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"The category does not exist"
+        )
 
     sub_category = db.query(SubCategory).filter(
         SubCategory.subid == data.subid
     ).first()
 
     if sub_category is None:
-        raise ValueError("The sub category does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"The sub category does not exist"
+        )
 		
     cabinet = db.query(Cabinet).filter(
         Cabinet.cabinetid == data.cabinetid
     ).first()
 
     if cabinet is None:
-        raise ValueError("The cabinet does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"The cabinet does not exist"
+        )
 
     update_data = data.model_dump(exclude_unset=True)
 
@@ -83,7 +97,10 @@ def delete_level(db: Session, levelid: int):
     level = fetch_level_by_id(db, levelid)
 
     if level is None:
-        raise ValueError("The level does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"This level does not exist"
+        )
 
     db.delete(level)
     db.commit()

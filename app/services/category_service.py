@@ -1,3 +1,5 @@
+from fastapi import HTTPException, status
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.models.category import Category
 from app.schemas.category import CategoryCreate, CategoryUpdate, CategoryResponse
@@ -37,7 +39,10 @@ def update_category(
     category = fetch_category_by_id(db, categoryId)
 
     if category is None:
-        raise ValueError("The category does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"This category does not exist"
+        )
 
     update_data = category_data.model_dump(exclude_unset=True)
 
@@ -54,7 +59,10 @@ def delete_category(db: Session, categoryId: int):
     category = fetch_category_by_id(db, categoryId)
 
     if category is None:
-        raise ValueError("The category does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"This category does not exist"
+        )
 
     db.delete(category)
     db.commit()
