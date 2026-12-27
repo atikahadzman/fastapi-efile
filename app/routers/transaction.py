@@ -40,9 +40,12 @@ def get_transaction_by_id(
 
 
 # save transaction records
-@router.post("/", response_model=TransactionCreate)
-def create_transaction(transaction: TransactionCreate, db: Session = Depends(get_db)):
-    return create_transaction(db, transaction)
+@router.post("/", response_model=TransactionResponse)
+def create_transaction(
+    transaction: TransactionCreate, 
+    db: Session = Depends(get_db)
+):
+    return transaction_service.create_transaction(db, transaction)
 
 
 # update transaction

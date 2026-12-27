@@ -1,3 +1,5 @@
+from fastapi import HTTPException, status
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.models.cabinet import Cabinet
 from app.models.category import Category
@@ -62,7 +64,16 @@ def create_transaction(
     ):
     data = transaction_data.model_dump()
 
-    transaction = transaction(
+    fileExist = db.query(File).filter(File.fileId == transaction_data.fileId).first()
+
+    if fileExist is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"File does not exist"
+        )
+
+        
+    transaction = Transaction(
         staffId = data["staffId"],
         categoryId = data["categoryId"],
         cabinetid = data["cabinetid"],
@@ -88,7 +99,10 @@ def update_transaction(
     transaction = fetch_transaction_by_id(db, transID)
 
     if transaction is None:
-        raise ValueError("The transaction does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"The transaction does not exist"
+        )
 
     # check if category exist
     if data.categoryId is not None:
@@ -97,7 +111,10 @@ def update_transaction(
         ).first()
         
         if category is None:
-            raise ValueError("The category does not exist")
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=f"The category does not exist"
+            )
 
     # check if sub category exist
     if data.subid is not None:
@@ -106,7 +123,10 @@ def update_transaction(
         ).first()
 
         if sub_category is None:
-            raise ValueError("The sub category does not exist")
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=f"The sub category does not exist"
+            )
 	
     # check if cabinet exist
     if data.cabinetid is not None:
@@ -115,7 +135,10 @@ def update_transaction(
         ).first()
 
         if cabinet is None:
-            raise ValueError("The cabinet does not exist")
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=f"The cabinet does not exist"
+            )
 
     update_data = data.model_dump(exclude_unset=True)
 
@@ -124,15 +147,17 @@ def update_transaction(
 
     db.commit()
     db.refresh(transaction)
-
-    return transaction
+    return fetch_transaction_by_id(db, transID)
 
 
 def delete_transaction(db: Session, transID: int):
     transaction = fetch_transaction_by_id(db, transID)
 
     if transaction is None:
-        raise ValueError("The transaction does not exist")
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"The transaction does not exist"
+        )
 
     db.delete(transaction)
     db.commit()

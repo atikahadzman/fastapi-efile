@@ -21,5 +21,5 @@ class Transaction(Base):
         Date,
         nullable=True
     )
-    fileTransStatus = Column(String(30), unique=False, nullable=False)
+    fileTransStatus = Column(String(30), unique=True, nullable=True)
     subid = Column(Integer, unique=False, index=True)

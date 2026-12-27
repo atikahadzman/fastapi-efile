@@ -10,9 +10,24 @@ class TransactionCreate(BaseModel):
     levelid: int
     fileId: int
     fileDateTaken: date
-    fileDateReturn: date
-    fileTransStatus: date
+    fileDateReturn: date | None = None
+    fileTransStatus: str
     subid: int
+
+    @field_validator("fileDateTaken", "fileDateReturn", mode="before")
+    @classmethod
+    def parse_dates(cls, value):
+        if value == "":
+            return None
+
+        if isinstance(value, str):
+            for fmt in ("%d %B %Y", "%d %b %Y"):  # 21 September 2016 / 21 Sep 2016
+                try:
+                    return datetime.strptime(value, fmt).date()
+                except ValueError:
+                    pass
+
+        return value  # Pydantic handles ISO dates like 2016-05-21
 
 
 class TransactionUpdate(BaseModel):
