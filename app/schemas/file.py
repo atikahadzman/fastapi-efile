@@ -1,6 +1,6 @@
+from typing import List, Optional, Union
 from pydantic import BaseModel, ConfigDict
-from datetime import date
-from typing import Union, List
+from datetime import date, datetime
 
 class FileCreate(BaseModel):
     fileNo: str
@@ -15,7 +15,7 @@ class FileCreate(BaseModel):
 
 
 class FileUpdate(BaseModel):
-    fileId: int | None = None
+    # fileId: int | None = None
     fileNo: str | None = None
     fileName: str | None = None
     fileDateIn: date | None = None
@@ -29,20 +29,20 @@ class FileUpdate(BaseModel):
 
 class FileResponse(BaseModel):
     fileId: int
-    fileNo: str
-    fileName: str
-    fileDateIn: date
-    categoryId: Union[int, None] = None
-    categoryCode: Union[str, None] = None
-    cabinetid: Union[int, None] = None
-    cabinetNo: Union[str, None] = None
-    levelid: Union[int, None] = None
-    levelNo: Union[int, str]
-    levelDesc: Union[str, int]
-    subid: Union[int, None] = None
-    subName: Union[str, None] = None
-    fileStatus: Union[str, None] = None
-    fileStat: Union[str, None] = None
+    fileNo: Optional[str] = None
+    fileName: Optional[str] = None
+    fileDateIn: Optional[Union[datetime, date]] = None
+    categoryId: Optional[int] = None
+    categoryCode: Optional[str] = None
+    cabinetid: Optional[int] = None
+    cabinetNo: Optional[Union[int, str]] = None
+    levelid: Optional[int] = None
+    levelNo: Optional[Union[int, str]] = None
+    levelDesc: Optional[str] = None
+    subid: Optional[int] = None
+    subName: Optional[str] = None
+    fileStatus: Optional[Union[int, str]] = None
+    fileStat: Optional[Union[int, str]] = None
 
     model_config = ConfigDict(from_attributes=True)
 

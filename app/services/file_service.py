@@ -66,7 +66,7 @@ def fetch_all_file(
                 "fileStatus": f.fileStatus,
                 "fileStat": f.fileStat
             }
-            for f, categoryCode, cabinetNo, levelNo, levelDesc, subName in files
+            for f, categoryCode, subName, cabinetNo, levelNo, levelDesc in files
         ]
 
         total_pages = math.ceil(total_records / page_size)
@@ -85,11 +85,57 @@ def fetch_all_file(
 
 
 def fetch_file_by_id(db: Session, fileId: int):
-    return (
-        db.query(File)
+    row = (
+        db.query(
+            File,
+            Category.categoryCode.label("categoryCode"),
+            SubCategory.subName.label("subName"),
+            Cabinet.cabinetNo.label("cabinetNo"),
+            Level.levelNo.label("levelNo"),
+            Level.levelDesc.label("levelDesc")
+        )
+        .outerjoin(
+            Category,
+            File.categoryId == Category.categoryId
+        )
+        .outerjoin(
+            SubCategory,
+            File.subid == SubCategory.subid
+        )
+        .outerjoin(
+            Cabinet,
+            File.cabinetid == Cabinet.cabinetid
+        )
+        .outerjoin(
+            Level,
+            File.levelid == Level.levelid
+        )
         .filter(File.fileId == fileId)
         .first()
     )
+
+    if row is None:
+        return None
+
+    f = row.File
+
+    return {
+        "fileId": f.fileId,
+        "fileNo": f.fileNo,
+        "fileName": f.fileName,
+        "fileDateIn": f.fileDateIn,
+        "categoryId": f.categoryId,
+        "categoryCode": row.categoryCode,
+        "cabinetid": f.cabinetid,
+        "cabinetNo": row.cabinetNo,
+        "levelid": f.levelid,
+        "levelNo": row.levelNo,
+        "levelDesc": row.levelDesc,
+        "subid": f.subid,
+        "subName": row.subName,
+        "fileStatus": f.fileStatus,
+        "fileStat": f.fileStat,
+    }
 
 
 def create_file(
@@ -98,7 +144,7 @@ def create_file(
     ):
     data = file_data.model_dump()
 
-    file = file(
+    new_file = File(
         fileNo = data["fileNo"],
         fileName = data["fileName"],
         fileDateIn = data["fileDateIn"],
@@ -110,10 +156,10 @@ def create_file(
         fileStat = data["fileStat"],
     )
 
-    db.add(file)
+    db.add(new_file)
     db.commit()
-    db.refresh(file)
-    return file
+    db.refresh(new_file)
+    return new_file
 
 
 def update_file(
@@ -121,24 +167,28 @@ def update_file(
     fileId: int,
     data: FileUpdate
 ):
-    file = fetch_file_by_id(db, fileId)
+    file = db.query(File).filter(File.fileId == fileId).first()
 
-    category = db.query(Category).filter(
-        Category.categoryId == data.categoryId
-    ).first()
+    if file is None:
+        return None
+
+    update_data = data.model_dump(exclude_unset=True, exclude={"fileId"})
+    if "categoryId" in update_data:
+        category = db.query(Category).filter(
+            Category.categoryId == update_data["categoryId"]
+        ).first()
 
     if category is None:
         raise ValueError("The category does not exist")
 
-    update_data = data.model_dump(exclude_unset=True)
 
     for field, value in update_data.items():
         setattr(file, field, value)
 
     db.commit()
-    db.refresh(file)
+    # db.refresh(file)
 
-    return file
+    return fetch_file_by_id(db, fileId)
 
 
 def delete_file(db: Session, fileId: int):

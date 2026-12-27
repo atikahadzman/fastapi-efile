@@ -45,9 +45,12 @@ def get_file_by_id(
 
 
 # save file records
-@router.post("/", response_model=FileCreate)
-def create_file(file: FileCreate, db: Session = Depends(get_db)):
-    return create_file(db, file)
+@router.post("/", response_model=FileResponse)
+def create_file(
+    file: FileCreate, 
+    db: Session = Depends(get_db)
+):
+    return file_service.create_file(db, file)
 
 
 # update file
@@ -58,7 +61,7 @@ def update_file(
     db: Session = Depends(get_db)
 ):
     try:
-        file = file.update_file(
+        file = file_service.update_file(
             db, fileId, file_data
         )
 
@@ -84,7 +87,7 @@ def delete_file(
     fileId: int,
     db: Session = Depends(get_db)
 ):
-    file = file.delete_file(db, fileId)
+    file = file_service.delete_file(db, fileId)
 
     if file is None:
         raise HTTPException(
