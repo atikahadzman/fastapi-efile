@@ -21,15 +21,15 @@ def create_sub_category(
     ):
     data = sub_data.model_dump()
 
-    sub_category = sub_category(
+    new_sub_category = SubCategory(
         subName=data["subName"],
         categoryId=data["categoryId"],
     )
 
-    db.add(sub_category)
+    db.add(new_sub_category)
     db.commit()
-    db.refresh(sub_category)
-    return sub_category
+    db.refresh(new_sub_category)
+    return new_sub_category
 
 
 def update_sub_category(

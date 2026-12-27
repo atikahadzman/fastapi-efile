@@ -40,9 +40,12 @@ def get_sub_category_by_id(
 
 
 # save category records
-@router.post("/", response_model=SubCategoryCreate)
-def create_sub_category(sub_category: SubCategoryCreate, db: Session = Depends(get_db)):
-    return create_sub_category(db, sub_category)
+@router.post("/", response_model=SubCategoryResponse)
+def create_sub_category(
+    sub_category: SubCategoryCreate, 
+    db: Session = Depends(get_db)
+):
+    return sub_category_service.create_sub_category(db, sub_category)
 
 
 # update category
