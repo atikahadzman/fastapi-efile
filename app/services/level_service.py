@@ -23,7 +23,7 @@ def create_level(
     ):
     data = level_data.model_dump()
 
-    level = level(
+    new_level = Level(
         levelNo = data["levelNo"],
         levelDesc = data["levelDesc"],
         categoryId = data["categoryId"],
@@ -31,10 +31,10 @@ def create_level(
         subid = data["subid"],
     )
 
-    db.add(level)
+    db.add(new_level)
     db.commit()
-    db.refresh(level)
-    return level
+    db.refresh(new_level)
+    return new_level
 
 
 def update_level(
@@ -62,7 +62,7 @@ def update_level(
         raise ValueError("The sub category does not exist")
 		
     cabinet = db.query(Cabinet).filter(
-        cabinet.cabinetid == data.cabinetid
+        Cabinet.cabinetid == data.cabinetid
     ).first()
 
     if cabinet is None:

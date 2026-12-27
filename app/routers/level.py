@@ -40,9 +40,12 @@ def get_level_by_id(
 
 
 # save level records
-@router.post("/", response_model=LevelCreate)
-def create_level(level: LevelCreate, db: Session = Depends(get_db)):
-    return create_level(db, level)
+@router.post("/", response_model=LevelResponse)
+def create_level(
+    level: LevelCreate, 
+    db: Session = Depends(get_db)
+):
+    return level_service.create_level(db, level)
 
 
 # update level
@@ -53,7 +56,7 @@ def update_level(
     db: Session = Depends(get_db)
 ):
     try:
-        level = level.update_level(
+        level = level_service.update_level(
             db, levelid, level_data
         )
 
@@ -79,7 +82,7 @@ def delete_level(
     levelid: int,
     db: Session = Depends(get_db)
 ):
-    level = level.delete_level(db, levelid)
+    level = level_service.delete_level(db, levelid)
 
     if level is None:
         raise HTTPException(
