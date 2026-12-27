@@ -25,7 +25,7 @@ def get_all_category(db: Session = Depends(get_db)):
 # get category by categoryId
 @router.get("/{categoryId}", response_model=CategoryResponse)
 def get_category_by_id(
-    categoryId: str,
+    categoryId: int,
     db: Session = Depends(get_db)
 ):
     category_record = category_service.fetch_category_by_id(db, categoryId)
