@@ -49,8 +49,12 @@ class TransactionResponse(BaseModel):
     staffId: int | None = None
     staffName: str | None = None
     categoryId: int | None = None
+    categoryCode: str | None = None
+    categoryName: str | None = None
     cabinetid: int | None = None
+    cabinetNo: str | None = None
     levelid: int | None = None
+    levelNo: str | None = None
     fileId: int | None = None
     fileNo: str | None = None
     fileName: str | None = None
@@ -58,6 +62,7 @@ class TransactionResponse(BaseModel):
     fileDateReturn: Optional[str] = None
     fileTransStatus: str | None = None
     subid: int | None = None
+    subName: str | None = None
 
     @field_validator("fileDateTaken", "fileDateReturn", mode="before")
     @classmethod

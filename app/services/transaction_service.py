@@ -10,15 +10,26 @@ from app.models.staff import Staff
 from app.models.transaction import Transaction
 from app.schemas.transaction import TransactionCreate, TransactionUpdate
 from app.schemas.dateformat import DateFormat
+from app.utils.pagination import paginate
 
-def fetch_all_transaction(db: Session):
+def fetch_all_transaction(
+    db: Session,
+    page: int = 1,
+    page_size: int = 10
+):
     transactions = (
         db.query(
             Transaction,
             Staff.staffName.label("staffName"),
             File.fileNo.label("fileNo"),
-            File.fileName.label("fileName")
+            File.fileName.label("fileName"),
+            Level.levelNo.label("levelNo"),
+            Cabinet.cabinetNo.label("cabinetNo"),
+            SubCategory.subName.label("subName"),
+            Category.categoryCode.label("categoryCode"),
+            Category.categoryName.label("categoryName"),
         )
+        .select_from(Transaction)
         .outerjoin(
             Staff,
             Transaction.staffId == Staff.staffId
@@ -27,16 +38,38 @@ def fetch_all_transaction(db: Session):
             File,
             Transaction.fileId == File.fileId
         )
-        .all()
+        .outerjoin(
+            Level,
+            Transaction.levelid == Level.cabinetid
+        )
+        .outerjoin(
+            Cabinet,
+            Transaction.cabinetid == Cabinet.cabinetid
+        )
+        .outerjoin(
+            SubCategory,
+            Transaction.subid == SubCategory.subid
+        )
+        .outerjoin(
+            Category,
+            Transaction.categoryId == Category.categoryId
+        )
+        .order_by(Transaction.transID.desc())
     )
 
-    return [
+    rows, pagination = paginate(transactions, page, page_size)
+
+    data = [
         {
             "transID": t.transID,
             "staffId": t.staffId,
             "staffName": staff_name,
+            "categoryName": categoryName,
+            "categoryCode": categoryCode,
             "categoryId": t.categoryId,
+            "cabinetNo": cabinetNo,
             "cabinetid": t.cabinetid,
+            "levelNo": levelNo,
             "levelid": t.levelid,
             "fileId": t.fileId,
             "fileNo": file_no,
@@ -44,10 +77,25 @@ def fetch_all_transaction(db: Session):
             "fileDateTaken": DateFormat(t.fileDateTaken),
             "fileDateReturn": DateFormat(t.fileDateReturn),
             "fileTransStatus": t.fileTransStatus,
+            "subName": subName,
             "subid": t.subid
         }
-        for t, staff_name, file_no, file_name in transactions
+        for t, 
+            staff_name, 
+            file_no, 
+            file_name, 
+            levelNo, 
+            cabinetNo, 
+            subName, 
+            categoryCode,
+            categoryName
+            in transactions
     ]
+
+    return {
+        "data": data, 
+        "pagination": pagination
+    }
 
 
 def fetch_transaction_by_id(db: Session, transID: int):
