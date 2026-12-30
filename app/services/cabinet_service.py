@@ -5,9 +5,53 @@ from app.models.category import Category
 from app.models.cabinet import Cabinet
 from app.models.sub_category import SubCategory
 from app.schemas.cabinet import CabinetCreate, CabinetUpdate
+from app.utils.pagination import paginate
 
-def fetch_all_cabinet(db: Session):
-    return db.query(Cabinet).all()
+def fetch_all_cabinet(
+    db: Session,
+    page: int = 1, 
+    page_size: int = 10
+):
+    query = (
+        db.query(
+            Cabinet,
+            SubCategory.subid.label("subid"),
+            SubCategory.subName.label("subName"),
+            Category.categoryCode.label("categoryCode"),
+            Category.categoryName.label("categoryName"),
+        )
+        .select_from(Cabinet)
+        .outerjoin(
+            SubCategory,
+            Cabinet.subid == SubCategory.subid
+        )
+        .outerjoin(
+            Category,
+            Cabinet.categoryId == Category.categoryId
+        )
+        .order_by(Cabinet.cabinetid.desc())
+    )
+
+    rows, pagination = paginate(query, page, page_size)
+
+    data = [
+        {
+            "cabinetid": c.cabinetid,
+            "cabinetNo": c.cabinetNo,
+            "cabinetDesc": c.cabinetDesc,
+            "subid": subid,
+            "subName": subName,
+            "categoryId": c.categoryId,
+            "categoryCode": categoryCode,
+            "categoryName": categoryName,
+        }
+        for c, subid, subName, categoryCode, categoryName in rows
+    ]
+
+    return {
+        "data": data, 
+        "pagination": pagination
+    }
 
 
 def fetch_cabinet_by_id(db: Session, cabinetid: int):

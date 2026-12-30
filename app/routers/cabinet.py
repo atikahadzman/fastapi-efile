@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from app.db.database import get_db
-from app.schemas.cabinet import CabinetCreate, CabinetUpdate, CabinetResponse
+from app.schemas.cabinet import CabinetCreate, CabinetUpdate, CabinetResponse, CabinetPaginationResponse
 from app.services import cabinet_service
 from app.dependencies import get_db, require_role
 
@@ -17,9 +17,13 @@ router = APIRouter(
 )
 
 # get all cabinet
-@router.get("", response_model=list[CabinetResponse])
-def get_all_cabinet(db: Session = Depends(get_db)):
-    return cabinet_service.fetch_all_cabinet(db)
+@router.get("", response_model=CabinetPaginationResponse)
+def get_all_cabinet(
+    db: Session = Depends(get_db),
+    page: int = 1,
+    page_size: int = 10
+):
+    return cabinet_service.fetch_all_cabinet(db, page=page, page_size=page_size)
 
 
 # get cabinet by cabinetid

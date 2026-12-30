@@ -21,7 +21,10 @@ class CabinetResponse(BaseModel):
     cabinetNo: str
     cabinetDesc: str
     categoryId: int
+    categoryCode: str
+    categoryName: str
     subid: int
+    subName: str
 
     model_config = ConfigDict(from_attributes=True)
 
