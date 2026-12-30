@@ -2,6 +2,7 @@ from pydantic import BaseModel, ConfigDict, field_validator
 from datetime import date, datetime
 from typing import Optional
 from app.schemas.dateformat import DateFormat
+from app.schemas.pagination import PaginatedResponse
 
 class TransactionCreate(BaseModel):
     staffId: int
@@ -66,3 +67,5 @@ class TransactionResponse(BaseModel):
         return value
 
     model_config = ConfigDict(from_attributes=True)
+
+TransactionPaginationResponse = PaginatedResponse[TransactionResponse]

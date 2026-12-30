@@ -1,4 +1,5 @@
 from pydantic import BaseModel, ConfigDict
+from app.schemas.pagination import PaginatedResponse
 
 class CabinetCreate(BaseModel):
     cabinetNo: str
@@ -23,3 +24,5 @@ class CabinetResponse(BaseModel):
     subid: int
 
     model_config = ConfigDict(from_attributes=True)
+
+CabinetPaginationResponse = PaginatedResponse[CabinetResponse]

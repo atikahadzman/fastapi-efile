@@ -1,5 +1,6 @@
 from typing import Union
 from pydantic import BaseModel, ConfigDict
+from app.schemas.pagination import PaginatedResponse
 
 class LevelCreate(BaseModel):
     # levelid: int
@@ -27,3 +28,5 @@ class LevelResponse(BaseModel):
     subid: int
 
     model_config = ConfigDict(from_attributes=True)
+
+LevelPaginationResponse = PaginatedResponse[LevelResponse]

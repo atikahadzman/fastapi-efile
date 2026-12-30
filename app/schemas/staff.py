@@ -1,4 +1,5 @@
 from pydantic import BaseModel, ConfigDict
+from app.schemas.pagination import PaginatedResponse
 
 class StaffCreate(BaseModel):
     staffName: str
@@ -24,3 +25,5 @@ class StaffResponse(BaseModel):
     staffUnit: str
 
     model_config = ConfigDict(from_attributes=True)
+
+StaffPaginationResponse = PaginatedResponse[StaffResponse]

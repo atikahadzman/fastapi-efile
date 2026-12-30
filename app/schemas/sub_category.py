@@ -1,5 +1,5 @@
 from pydantic import BaseModel, ConfigDict
-from typing import List
+from app.schemas.pagination import PaginatedResponse
 
 class SubCategoryCreate(BaseModel):
     subName: str
@@ -20,14 +20,4 @@ class SubCategoryResponse(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
-class PaginationResponse(BaseModel):
-    current_page: int
-    page_size: int
-    total_records: int
-    total_pages: int
-    has_next: bool
-    has_previous: bool
-
-class SubCategoryPaginationResponse(BaseModel):
-    data: List[SubCategoryResponse]
-    pagination: PaginationResponse
+SubCategoryPaginationResponse = PaginatedResponse[SubCategoryResponse]

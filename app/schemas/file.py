@@ -1,6 +1,7 @@
-from typing import List, Optional, Union
+from typing import Optional, Union
 from pydantic import BaseModel, ConfigDict
 from datetime import date, datetime
+from app.schemas.pagination import PaginatedResponse
 
 class FileCreate(BaseModel):
     fileNo: str
@@ -46,14 +47,4 @@ class FileResponse(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
-class PaginationResponse(BaseModel):
-    current_page: int
-    page_size: int
-    total_records: int
-    total_pages: int
-    has_next: bool
-    has_previous: bool
-
-class FilePaginationResponse(BaseModel):
-    data: List[FileResponse]
-    pagination: PaginationResponse
+FilePaginationResponse = PaginatedResponse[FileResponse]
