@@ -5,20 +5,16 @@ from sqlalchemy.orm import Session
 from app.models.sub_category import SubCategory
 from app.models.category import Category
 from app.schemas.sub_category import SubCategoryCreate, SubCategoryUpdate
+from app.utils.pagination import paginate
 
 def fetch_all_sub_category(
     db: Session,
     page: int = 1,
     page_size: int = 10
 ):
-    page = max(page, 1)
-    page_size = max(page_size, 1)
-    offset = (page - 1) * page_size
-    total_records = db.query(SubCategory).count()
-
-    sub_category = (
+    query = (
         db.query(
-            SubCategory, 
+            SubCategory,
             Category.categoryCode.label("categoryCode"),
             Category.categoryName.label("categoryName"),
         )
@@ -28,34 +24,22 @@ def fetch_all_sub_category(
             Category.categoryId == SubCategory.categoryId
         )
         .order_by(SubCategory.subid.desc())
-        .offset(offset)
-        .limit(page_size)
-        .all()
     )
-    
-    result = [
+
+    rows, pagination = paginate(query, page, page_size)
+
+    data = [
         {
             "subid": s.subid,
             "subName": s.subName,
+            "categoryId": s.categoryId,
             "categoryCode": categoryCode,
             "categoryName": categoryName,
         }
-        for s, categoryCode, categoryName in sub_category
+        for s, categoryCode, categoryName in rows
     ]
 
-    total_pages = math.ceil(total_records / page_size)
-
-    return {
-        "data": result,
-        "pagination": {
-            "current_page": page,
-            "page_size": page_size,
-            "total_records": total_records,
-            "total_pages": total_pages,
-            "has_next": page < total_pages,
-            "has_previous": page > 1
-        }
-    }
+    return {"data": data, "pagination": pagination}
 
 
 def fetch_sub_category_by_id(db: Session, subid: int):

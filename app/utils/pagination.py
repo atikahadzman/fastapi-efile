@@ -1,10 +1,10 @@
 import math
 from sqlalchemy.orm import Query
 
-def pagination(
-    query: Query, 
-    page: int = 1, 
-    page_size: int = 10, 
+def paginate(
+    query: Query,
+    page: int = 1,
+    page_size: int = 10,
     max_page_size: int = 100
 ):
     page = max(page, 1)
@@ -13,13 +13,20 @@ def pagination(
     total_records = query.order_by(None).count()
     total_pages = math.ceil(total_records / page_size)
 
-    items = query.offset((page - 1) * page_size).limit(page_size).all()
+    items = (
+        query
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+        .all()
+    )
 
-    return items, {
+    pagination = {
         "current_page": page,
         "page_size": page_size,
         "total_records": total_records,
         "total_pages": total_pages,
         "has_next": page < total_pages,
-        "has_previous": page > 1,
+        "has_previous": page > 1 and total_pages > 0,
     }
+
+    return items, pagination

@@ -2,12 +2,29 @@ from fastapi import HTTPException, status
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.models.category import Category
-from app.schemas.category import CategoryCreate, CategoryUpdate, CategoryResponse
+from app.schemas.category import CategoryCreate, CategoryUpdate, CategoryResponse, CategoryPaginationResponse
+from app.utils.pagination import paginate
 
+def fetch_all_category(
+    db: Session, 
+    page: int = 1, 
+    page_size: int = 10
+):
+    query = (
+        db.query(Category)
+        .order_by(Category.categoryId.desc())
+    )
 
-def fetch_all_category(db: Session):
-    return db.query(Category).all()
+    items, pagination = paginate(
+        query,
+        page=page,
+        page_size=page_size
+    )
 
+    return {
+        "data": items, 
+        "pagination": pagination
+    }
 
 def fetch_category_by_id(db: Session, categoryId: int):
     return (

@@ -1,5 +1,6 @@
 from typing import Generic, TypeVar
 from pydantic import BaseModel
+from typing import List
 
 T = TypeVar("T")
 

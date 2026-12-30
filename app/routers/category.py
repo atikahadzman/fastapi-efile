@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from app.db.database import get_db
-from app.schemas.category import CategoryCreate, CategoryUpdate, CategoryResponse
+from app.schemas.category import CategoryCreate, CategoryUpdate, CategoryResponse, CategoryPaginationResponse
 from app.services import category_service
 from app.dependencies import get_db, require_role
 
@@ -17,9 +17,13 @@ router = APIRouter(
 )
 
 # get all category
-@router.get("", response_model=list[CategoryResponse])
-def get_all_category(db: Session = Depends(get_db)):
-    return category_service.fetch_all_category(db)
+@router.get("", response_model=CategoryPaginationResponse)
+def get_all_category(
+    db: Session = Depends(get_db),
+    page: int = 1,
+    page_size: int = 10
+):
+    return category_service.fetch_all_category(db, page=page, page_size=page_size)
 
 
 # get category by categoryId
