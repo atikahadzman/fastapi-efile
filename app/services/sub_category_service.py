@@ -1,3 +1,4 @@
+import math
 from fastapi import HTTPException, status
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -5,8 +6,56 @@ from app.models.sub_category import SubCategory
 from app.models.category import Category
 from app.schemas.sub_category import SubCategoryCreate, SubCategoryUpdate
 
-def fetch_all_sub_category(db: Session):
-    return db.query(SubCategory).all()
+def fetch_all_sub_category(
+    db: Session,
+    page: int = 1,
+    page_size: int = 10
+):
+    page = max(page, 1)
+    page_size = max(page_size, 1)
+    offset = (page - 1) * page_size
+    total_records = db.query(SubCategory).count()
+
+    sub_category = (
+        db.query(
+            SubCategory, 
+            Category.categoryCode.label("categoryCode"),
+            Category.categoryName.label("categoryName"),
+        )
+        .select_from(SubCategory)
+        .outerjoin(
+            Category,
+            Category.categoryId == SubCategory.categoryId
+        )
+        .order_by(SubCategory.subid)
+        .offset(offset)
+        .limit(page_size)
+        .all()
+    )
+    
+    result = [
+        {
+            "subid": s.subid,
+            "subName": s.subName,
+            "categoryCode": categoryCode,
+            "categoryName": categoryName,
+        }
+        for s, categoryCode, categoryName in sub_category
+    ]
+
+    total_pages = math.ceil(total_records / page_size)
+
+    return {
+        "data": result,
+        "pagination": {
+            "current_page": page,
+            "page_size": page_size,
+            "total_records": total_records,
+            "total_pages": total_pages,
+            "has_next": page < total_pages,
+            "has_previous": page > 1
+        }
+    }
 
 
 def fetch_sub_category_by_id(db: Session, subid: int):
