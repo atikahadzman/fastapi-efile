@@ -6,9 +6,60 @@ from app.models.cabinet import Cabinet
 from app.models.sub_category import SubCategory
 from app.models.level import Level
 from app.schemas.level import LevelCreate, LevelUpdate
+from app.utils.pagination import paginate
 
-def fetch_all_level(db: Session):
-    return db.query(Level).all()
+def fetch_all_level(
+    db: Session,
+    page: int = 1, 
+    page_size: int = 10
+):
+
+    query = (
+        db.query(
+            Level,
+            Cabinet.cabinetNo.label("cabinetNo"),
+            SubCategory.subName.label("subName"),
+            Category.categoryCode.label("categoryCode"),
+            Category.categoryName.label("categoryName"),
+        )
+        .select_from(Level)
+        .outerjoin(
+            Cabinet,
+            Level.cabinetid == Cabinet.cabinetid
+        )
+        .outerjoin(
+            SubCategory,
+            Level.subid == SubCategory.subid
+        )
+        .outerjoin(
+            Category,
+            Level.categoryId == Category.categoryId
+        )
+        .order_by(Level.levelid.desc())
+    )
+
+    rows, pagination = paginate(query, page, page_size)
+
+    data = [
+        {
+            "levelid": l.levelid,
+            "levelNo": l.levelNo,
+            "levelDesc": l.levelDesc,
+            "cabinetid": l.cabinetid,
+            "cabinetNo": cabinetNo,
+            "subid": l.subid,
+            "subName": subName,
+            "categoryId": l.categoryId,
+            "categoryCode": categoryCode,
+            "categoryName": categoryName,
+        }
+        for l, cabinetNo, subName, categoryCode, categoryName in rows
+    ]
+
+    return {
+        "data": data, 
+        "pagination": pagination
+    }
 
 
 def fetch_level_by_id(db: Session, levelid: int):

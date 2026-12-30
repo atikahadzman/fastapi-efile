@@ -26,6 +26,7 @@ class LevelResponse(BaseModel):
     categoryId: int
     cabinetid: int
     subid: int
+    subName: str
 
     model_config = ConfigDict(from_attributes=True)
 
