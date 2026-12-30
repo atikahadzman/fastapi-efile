@@ -27,7 +27,7 @@ def fetch_all_sub_category(
             Category,
             Category.categoryId == SubCategory.categoryId
         )
-        .order_by(SubCategory.subid)
+        .order_by(SubCategory.subid.desc())
         .offset(offset)
         .limit(page_size)
         .all()
