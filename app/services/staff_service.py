@@ -4,10 +4,22 @@ from sqlalchemy.orm import Session
 from app.models.staff import Staff
 from app.schemas.staff import StaffCreate, StaffUpdate
 from app.core.security import hash_password
+from app.utils.pagination import paginate
 
-
-def fetch_all_staff(db: Session):
-    return db.query(Staff).all()
+def fetch_all_staff(
+    db: Session,
+    page: int = 1,
+    page_size: int = 10
+):
+    query = (
+        db.query(Staff)
+        .order_by(Staff.staffId.desc())
+    )
+    items, pagination = paginate(query, page, page_size)
+    return {
+        "data": items, 
+        "pagination": pagination
+    }
 
 
 def fetch_staff_by_id(db: Session, staffId: int):

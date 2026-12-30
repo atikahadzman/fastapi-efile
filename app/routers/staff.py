@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from app.db.database import get_db
-from app.schemas.staff import StaffCreate, StaffUpdate, StaffResponse
+from app.schemas.staff import StaffCreate, StaffUpdate, StaffResponse, StaffPaginationResponse
 from app.services import staff_service
 from app.dependencies import get_db, require_role
 
@@ -17,9 +17,13 @@ router = APIRouter(
 )
 
 # get all staff
-@router.get("", response_model=list[StaffResponse])
-def get_all_staffs(db: Session = Depends(get_db)):
-    return staff_service.fetch_all_staff(db)
+@router.get("", response_model=StaffPaginationResponse)
+def get_all_staffs(
+    db: Session = Depends(get_db),
+    page: int = 1,
+    page_size: int = 10
+):
+    return staff_service.fetch_all_staff(db, page=page, page_size=page_size)
 
 
 # get staff by staffId
