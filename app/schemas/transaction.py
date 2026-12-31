@@ -43,6 +43,13 @@ class TransactionResponse(BaseModel):
     fileId: int | None = None
     fileNo: str | None = None
     fileName: str | None = None
+
+    categoryCode: Optional[str] = None
+    subName: Optional[str] = None
+    cabinetNo: Optional[str] = None
+    levelNo: Optional[int] = None
+    levelDesc: Optional[str] = None
+
     fileDateTaken: Optional[str] = None
     fileDateReturn: Optional[str] = None
     fileTransStatus: str | None = None

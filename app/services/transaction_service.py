@@ -23,6 +23,11 @@ def fetch_all_transaction(
             Staff.staffName.label("staffName"),
             File.fileNo.label("fileNo"),
             File.fileName.label("fileName"),
+            Category.categoryCode.label("categoryCode"),
+            SubCategory.subName.label("subName"),
+            Cabinet.cabinetNo.label("cabinetNo"),
+            Level.levelNo.label("levelNo"),
+            Level.levelDesc.label("levelDesc"),
         )
         .select_from(Transaction)
         .outerjoin(
@@ -33,6 +38,22 @@ def fetch_all_transaction(
             File,
             Transaction.fileId == File.fileId
         )
+        .outerjoin(
+            Category,
+            File.categoryId == Category.categoryId
+        )
+        .outerjoin(
+            SubCategory,
+            File.subid == SubCategory.subid
+        )
+        .outerjoin(
+            Cabinet,
+            File.cabinetid == Cabinet.cabinetid
+        )
+        .outerjoin(
+            Level,
+            File.levelid == Level.levelid
+        )
         .order_by(Transaction.transID.desc())
     )
 
@@ -42,18 +63,28 @@ def fetch_all_transaction(
         {
             "transID": t.transID,
             "staffId": t.staffId,
-            "staffName": staff_name,
+            "staffName": staffName,
             "fileId": t.fileId,
-            "fileNo": file_no,
-            "fileName": file_name,
+            "fileNo": fileNo,
+            "fileName": fileName,
+            "categoryCode": categoryCode,
+            "subName": subName,
+            "cabinetNo": cabinetNo,
+            "levelNo": levelNo,
+            "levelDesc": levelDesc,
             "fileDateTaken": DateFormat(t.fileDateTaken),
             "fileDateReturn": DateFormat(t.fileDateReturn),
             "fileTransStatus": t.fileTransStatus,
         }
         for t, 
-            staff_name, 
-            file_no, 
-            file_name
+            staffName, 
+            fileNo, 
+            fileName,
+            categoryCode,
+            subName,
+            cabinetNo,
+            levelNo,
+            levelDesc
             in transactions
     ]
 
