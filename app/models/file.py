@@ -3,6 +3,8 @@ from app.db.database import Base
 from sqlalchemy import Column, Date
 from datetime import date
 
+def today_kl():
+    return datetime.now(ZoneInfo("Asia/Kuala_Lumpur")).date()
 
 class File(Base):
     __tablename__ = "file"
@@ -12,7 +14,7 @@ class File(Base):
     fileName = Column(String(100), unique=False, nullable=False)
     fileDateIn = Column(
         Date,
-        default=date.today,
+        default=today_kl,
         nullable=False
     )
     categoryId = Column(Integer, unique=False, nullable=False)

@@ -46,7 +46,7 @@ def fetch_all_file(
                 Level,
                 File.levelid == Level.levelid
             )
-            .order_by(File.fileDateIn)
+            .order_by(File.fileDateIn.desc())
             .offset(offset)
             .limit(page_size)
             .all()
@@ -146,21 +146,9 @@ def create_file(
         db: Session, 
         file_data: FileCreate
     ):
-    data = file_data.model_dump()
-
     new_file = File(
-        fileNo = data["fileNo"],
-        fileName = data["fileName"],
-        fileDateIn = Column(
-            DateTime(timezone=True),
-            default=lambda: datetime.now(ZoneInfo("Asia/Kuala_Lumpur"))
-        ),
-        categoryId = data["categoryId"],
-        cabinetid = data["cabinetid"],
-        levelid = data["levelid"],
-        subid = data["subid"],
-        fileStatus = data["fileStatus"],
-        fileStat = data["fileStat"],
+        **file_data.model_dump(),
+        fileDateIn=datetime.now(ZoneInfo("Asia/Kuala_Lumpur")).date(),
     )
 
     db.add(new_file)

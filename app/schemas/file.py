@@ -1,3 +1,4 @@
+from sqlalchemy import Column, Date
 from typing import Optional, Union
 from pydantic import BaseModel, ConfigDict
 from datetime import date, datetime
@@ -6,7 +7,6 @@ from app.schemas.pagination import PaginatedResponse
 class FileCreate(BaseModel):
     fileNo: str
     fileName: str
-    fileDateIn: date
     categoryId: int
     cabinetid: int
     levelid: int
@@ -16,7 +16,6 @@ class FileCreate(BaseModel):
 
 
 class FileUpdate(BaseModel):
-    # fileId: int | None = None
     fileNo: str | None = None
     fileName: str | None = None
     fileDateIn: date | None = None
