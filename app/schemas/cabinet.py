@@ -9,7 +9,7 @@ class CabinetCreate(BaseModel):
 
 
 class CabinetUpdate(BaseModel):
-    subName: str | None = None
+    # subName: str | None = None
     cabinetNo: str | None = None
     cabinetDesc: str | None = None
     categoryId: int | None = None
@@ -18,13 +18,13 @@ class CabinetUpdate(BaseModel):
 
 class CabinetResponse(BaseModel):
     cabinetid: int
-    cabinetNo: str
-    cabinetDesc: str
-    categoryId: int
-    categoryCode: str
-    categoryName: str
-    subid: int
-    subName: str
+    cabinetNo: str | None = None
+    cabinetDesc: str | None = None
+    categoryId: int | None = None
+    categoryCode: str | None = None
+    categoryName: str | None = None
+    subid: int | None = None
+    subName: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
 
