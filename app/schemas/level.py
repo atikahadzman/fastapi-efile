@@ -23,10 +23,13 @@ class LevelResponse(BaseModel):
     levelid: int
     levelNo: Union[int, str]
     levelDesc: Union[str, int]
-    categoryId: int
-    cabinetid: int
-    subid: int
-    subName: str
+    categoryId: int | None = None
+    categoryCode: str | None = None
+    categoryName: str | None = None
+    subid: int | None = None
+    subName: str | None = None
+    cabinetid: int | None = None
+    cabinetNo: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
 
