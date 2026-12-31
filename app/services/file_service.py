@@ -1,5 +1,7 @@
 import math
 from fastapi import HTTPException, status
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from app.models.cabinet import Cabinet
@@ -149,7 +151,10 @@ def create_file(
     new_file = File(
         fileNo = data["fileNo"],
         fileName = data["fileName"],
-        fileDateIn = data["fileDateIn"],
+        fileDateIn = Column(
+            DateTime(timezone=True),
+            default=lambda: datetime.now(ZoneInfo("Asia/Kuala_Lumpur"))
+        ),
         categoryId = data["categoryId"],
         cabinetid = data["cabinetid"],
         levelid = data["levelid"],
