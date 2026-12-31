@@ -9,9 +9,6 @@ class Transaction(Base):
 
     transID = Column(Integer, primary_key=True, nullable=False)
     staffId = Column(Integer, unique=False, nullable=False)
-    categoryId = Column(Integer, unique=False, nullable=False)
-    cabinetid = Column(Integer, unique=False, index=True)
-    levelid = Column(Integer, unique=False, index=True)
     fileId = Column(Integer, unique=False, nullable=False)
     fileDateTaken = Column(
         Date,
@@ -22,4 +19,3 @@ class Transaction(Base):
         nullable=True
     )
     fileTransStatus = Column(String(30), unique=True, nullable=True)
-    subid = Column(Integer, unique=False, index=True)
